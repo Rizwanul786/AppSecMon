@@ -1,0 +1,154 @@
+
+.dos-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+    color: #253247;
+}
+
+.dos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.dos-header h2 {
+    margin: 0 0 8px;
+    color: white;
+}
+
+.dos-header p,
+.dos-option p {
+    color: #c0cfe7;
+    margin: 5px 0 0;
+}
+
+.dos-badge {
+    background: #e1f5e9;
+    color: #16834a;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.dos-card {
+    background: #353131;
+    border: 1px solid #e1e6ed;
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.dos-card h3 {
+    margin-top: 0;
+    color: wheat;
+}
+
+.dos-card > input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dos-card input:not([type="checkbox"]) {
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #ccd3de;
+    border-radius: 6px;
+}
+
+.dos-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.dos-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid #e1e6ed;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+}
+
+.dos-option.selected {
+    border-color: #79b667;
+    background: #3f5679;
+}
+
+.dos-option input {
+    margin-top: 4px;
+}
+
+.dos-config {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.dos-config input {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.dos-authorization {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.dos-start-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dos-start-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dos-error {
+    margin-top: 15px;
+    padding: 12px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-radius: 6px;
+}
+
+.dos-result {
+    border-top: 1px solid #e1e6ed;
+    padding: 15px 0;
+}
+
+.dos-status {
+    color: #16834a;
+    font-weight: bold;
+}
+
+.dos-finding {
+    background: #545557;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+    .dos-options,
+    .dos-config {
+        grid-template-columns: 1fr;
+    }
+
+    .dos-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
