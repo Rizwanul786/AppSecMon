@@ -10,6 +10,7 @@ const Home = () => {
   const [user, setUser] = useState(null);
   const [loading,setLoadingUser] = useState(false);
 
+  
     useEffect(() => {
       const checkUser = async () => {
         try {
