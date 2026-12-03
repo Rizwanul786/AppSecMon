@@ -3,7 +3,7 @@ import React, { useState, useRef, useEffect } from "react";
 import "./AIImageDetector.css";
 import ScannerSidebar from "../components/ScannerSidebar.jsx";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "http://15.135.70.160";
 
 const AIImageDetector = () => {
   const [selectedFile, setSelectedFile] = useState(null);

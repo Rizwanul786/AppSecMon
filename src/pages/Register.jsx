@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 import "./Register.css";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+const API_BASE_URL = import.meta.env.VITE_API_BASE || "http://15.135.70.160";
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
