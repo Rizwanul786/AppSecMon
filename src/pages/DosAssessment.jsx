@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import "./DosAssessment.css";
 import ScannerSidebar from "../components/ScannerSidebar.jsx";
 
-const API_URL = "http://15.135.70.160/api/dos-assessment/scan";
+const API_URL = "https://15.135.70.160/api/dos-assessment/scan";
 
 const testOptions = [
     {

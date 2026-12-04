@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE || "http://15.135.70.160";
+const API_BASE = import.meta.env.VITE_API_BASE || "https://15.135.70.160";
 
 function headers(json = true) {
   const h = {};
