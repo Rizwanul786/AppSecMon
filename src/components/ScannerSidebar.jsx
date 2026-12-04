@@ -32,27 +32,27 @@ const SCANNER_ITEMS = [
     subtitle: "DoS Assessment",
     path: "/dos-assessment",
   },
-  {
-    id: "img",
-    icon: "⇄",
-    title: "AI Image Generator",
-    subtitle: "AI Image Generator",
-    path: "/ai_img_detector",
-  },
-  {
-    id: "attack-surface",
-    icon: "⌁",
-    title: "Attack Surface",
-    subtitle: "Endpoints & paths",
-    path: "/scanner/attack-surface",
-  },
-  {
-    id: "technology",
-    icon: "▣",
-    title: "Technology",
-    subtitle: "Stack detection",
-    path: "/scanner/technology",
-  },
+  // {
+  //   id: "img",
+  //   icon: "⇄",
+  //   title: "AI Image Generator",
+  //   subtitle: "AI Image Generator",
+  //   path: "/ai_img_detector",
+  // },
+  // {
+  //   id: "attack-surface",
+  //   icon: "⌁",
+  //   title: "Attack Surface",
+  //   subtitle: "Endpoints & paths",
+  //   path: "/scanner/attack-surface",
+  // },
+  // {
+  //   id: "technology",
+  //   icon: "▣",
+  //   title: "Technology",
+  //   subtitle: "Stack detection",
+  //   path: "/scanner/technology",
+  // },
 ];
 
 
