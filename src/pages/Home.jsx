@@ -67,7 +67,7 @@ const Home = () => {
             <a href="/sql_map_tool">SQLMap Tool</a>
             <a href="/api_security">API Testing</a>
             <a href="/features">Features</a>
-            <a href="#about">About Me</a>
+            <a href="/aboutus">About Us</a>
           </nav>
 
           <button

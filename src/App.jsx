@@ -11,6 +11,7 @@ import Features from "./pages/Features";
 import ScanHistory from './pages/ScanHistory'
 import AIImageDetector from "./pages/AIImageDetector";
 import DosAssessment from "./pages/DosAssessment";
+import AboutUs from "./pages/AboutUs";
 
 function App() {
   return (
@@ -20,14 +21,14 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/features" element={<Features />} />
+        <Route path="/aboutus" element={<AboutUs />} />
 
          {/* Protected */}
         <Route element={<ProtectedRoute />}>
           <Route path="/deep_sentry_scan" element={<DeepSentryScan />} />
           <Route path="/api_security" element={<ApiSecurity />} />
           <Route path="/sql_map_tool" element={<SQLMAP />}/>
-          <Route
-            path="/dos-assessment"element={<DosAssessment />} />
+          <Route path="/dos-assessment"element={<DosAssessment />} />
           <Route path="/history" element={<ScanHistory />}/>
           <Route path="/ai_img_detector" element={<AIImageDetector />}/>
         </Route>
