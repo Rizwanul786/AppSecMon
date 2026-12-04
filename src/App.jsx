@@ -2,7 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Login from "./pages/Login";
-import DeepSentryScan from "./pages/deep_sentry_scan";
+import DeepSentryScan from "./pages/DeepSentryScan";
 import ApiSecurity from "./pages/api_security";
 import Register from "./pages/Register";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -31,7 +31,7 @@ function App() {
           <Route path="/history" element={<ScanHistory />}/>
           <Route path="/ai_img_detector" element={<AIImageDetector />}/>
         </Route>
-        
+
         <Route path="/register" element={<Register />} />
       </Routes>
     </BrowserRouter>

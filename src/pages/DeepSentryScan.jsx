@@ -14,7 +14,7 @@ import {
   downloadReport
 } from "../api.js";
 
-import "./deep_sentry_scan.css";
+import "./DeepSentryScan.css";
 
 export default function DeepSentryScan() {
   const [scanning, setScanning] = useState(false)

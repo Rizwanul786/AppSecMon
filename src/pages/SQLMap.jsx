@@ -6,7 +6,7 @@ import {
   getSqlmapResult,
   downloadSqlmapReport 
 } from "../api.js";
-import "./deep_sentry_scan.css";
+import "./DeepSentryScan.css";
 
 export default function SQLMAP() {
   const [scanning, setScanning] = useState(false);
