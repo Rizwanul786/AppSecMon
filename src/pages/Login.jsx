@@ -238,7 +238,7 @@ const handleSubmit = async (e) => {
 
           <div className="security-notice">
 
-            <div className="notice-icon">
+            <div onClick={()=>navigate("/register")} className="notice-icon">
               !
             </div>
 
