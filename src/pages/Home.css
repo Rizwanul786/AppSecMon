@@ -67,6 +67,25 @@ button {
   backdrop-filter: blur(18px);
 }
 
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+.nav-links button:hover {
+    color: #00d4ff;
+}
+
 
 .nav-container {
   max-width: 1280px;

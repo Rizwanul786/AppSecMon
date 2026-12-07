@@ -63,11 +63,23 @@ const Home = () => {
             </div>
           </div>
 
+
         <nav className="nav-links">
-            <Link to="/sql_map_tool">SQLMap Tool</Link>
-            <Link to="/api_security">API Testing</Link>
-            <Link to="/features">Features</Link>
-            <Link to="/about_us">About Us</Link>
+            <button onClick={() => navigate("/sql_map_tool")}>
+                SQLMap Tool
+            </button>
+
+            <button onClick={() => navigate("/api_security")}>
+                API Testing
+            </button>
+
+            <button onClick={() => navigate("/features")}>
+                Features
+            </button>
+
+            <button onClick={() => navigate("/about_us")}>
+                About Us
+            </button>
         </nav>
 
           <button
