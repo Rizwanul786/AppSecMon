@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate,Link } from "react-router-dom";
 import "./Home.css";
 import score from '../static/images/score.png'
 
@@ -63,12 +63,12 @@ const Home = () => {
             </div>
           </div>
 
-          <nav className="nav-links">
-            <a href="/sql_map_tool">SQLMap Tool</a>
-            <a href="/api_security">API Testing</a>
-            <a href="/features">Features</a>
-            <a href="/about_us">About Us</a>
-          </nav>
+        <nav className="nav-links">
+            <Link to="/sql_map_tool">SQLMap Tool</Link>
+            <Link to="/api_security">API Testing</Link>
+            <Link to="/features">Features</Link>
+            <Link to="/about_us">About Us</Link>
+        </nav>
 
           <button
               className="login-btn"
