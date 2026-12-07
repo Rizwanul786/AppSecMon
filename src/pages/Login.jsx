@@ -321,10 +321,6 @@ const handleSubmit = async (e) => {
 
                 <div className="input-wrapper">
 
-                  <span className="input-icon">
-                    ◇
-                  </span>
-
                   <input
                     id="username"
                     name="username"
@@ -365,10 +361,6 @@ const handleSubmit = async (e) => {
 
 
                 <div className="input-wrapper">
-
-                  <span className="input-icon">
-                    ◆
-                  </span>
 
                   <input
                     id="password"

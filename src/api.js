@@ -303,7 +303,7 @@ export async function pollScan(
 }
 
 
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = 'https://15.135.70.160/api';
 
 
 export async function startSecurityScan(scanData) {
