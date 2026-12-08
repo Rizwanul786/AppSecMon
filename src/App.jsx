@@ -12,6 +12,8 @@ import ScanHistory from './pages/ScanHistory'
 import AIImageDetector from "./pages/AIImageDetector";
 import DosAssessment from "./pages/DosAssessment";
 import AboutUs from "./pages/AboutUs";
+import ScanReportDetails from "./pages/ScanReportDetails.jsx";
+
 
 function App() {
   return (
@@ -30,6 +32,7 @@ function App() {
           <Route path="/sql_map_tool" element={<SQLMAP />}/>
           <Route path="/dos-assessment"element={<DosAssessment />} />
           <Route path="/history" element={<ScanHistory />}/>
+          <Route path="/scan-history/:reportId" element={<ScanReportDetails />} />
           <Route path="/ai_img_detector" element={<AIImageDetector />}/>
         </Route>
 

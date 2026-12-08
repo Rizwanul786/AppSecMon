@@ -10,6 +10,7 @@ import {
   getReportStats,
 } from "../api.js";
 import "./scan_history.css";
+import { useNavigate } from "react-router-dom";
 
 export default function ScanHistory() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -23,6 +24,8 @@ export default function ScanHistory() {
   const [limit] = useState(20);
   const [selectedReport, setSelectedReport] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     loadReports();
@@ -332,7 +335,7 @@ export default function ScanHistory() {
                     <td>
                       <div className="action-buttons">
                         <button
-                          onClick={() => handleViewDetails(report.id)}
+                          onClick={() => navigate(`/scan-history/${report.id}`)}
                           className="btn-icon"
                           title="View Details"
                         >
