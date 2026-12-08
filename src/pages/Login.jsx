@@ -236,9 +236,9 @@ const handleSubmit = async (e) => {
           </div>
 
 
-          <div className="security-notice">
+          <div style={{cursor:"pointer"}} onClick={()=>navigate("/register")} className="security-notice">
 
-            <div onClick={()=>navigate("/register")} className="notice-icon">
+            <div className="notice-icon">
               !
             </div>
 
@@ -472,6 +472,7 @@ const handleSubmit = async (e) => {
             </form>
 
 
+
             {/* Bottom */}
 
             <div className="login-card-footer">
@@ -481,10 +482,14 @@ const handleSubmit = async (e) => {
               </span>
 
               <span>
-                Your connection is protected
+                Your connection is protected 
               </span>
+              
+              <span onClick={()=>navigate("/register")} style={{color:"green",fontSize:"12px",textDecoration:"underline",cursor:"pointer"}}>Create New Account</span>
 
             </div>
+            
+            
 
           </div>
 
