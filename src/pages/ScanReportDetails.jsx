@@ -29,7 +29,7 @@ function normalizeFindings(data) {
     id: f.id ?? i,
     title: f.title || f.name || f.check || "Untitled finding",
     description: f.description || f.detail || f.details || "",
-    severity: (f.severity || "low").toString().toLowerCase(), // use toUpperCase() if FindingsList expects uppercase
+    severity: (f.severity || "low").toString().toLowerCase(), 
     remediation: f.remediation || f.recommendation || f.fix || "",
     endpoint: f.endpoint || f.url || f.location || "",
   }));
@@ -188,9 +188,7 @@ export default function ScanReportDetails() {
                   )}
 
 
-                  {findings &&
                   <HistoryFindingsList findings={findings} />
-                  }
 
 
                 </div>
