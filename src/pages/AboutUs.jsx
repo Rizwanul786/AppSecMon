@@ -7,8 +7,8 @@ const CONTENT = {
   hero: {
     eyebrow: "ABOUT THE FOUNDER",
     title: "Technology should make work simpler.",
-    text: "I'm Rizwanul Haque — a software developer focused on building useful, dependable digital solutions. Scanning Tools brings that mindset to scanning and information processing.",
-    primaryCta: { label: "Explore what we do", href: "#approach" },
+    text: "I'm Rizwanul Haque, a software developer focused on building useful, dependable digital solutions. Scanning Tools brings that mindset to scanning and information processing.",
+    primaryCta: { label: "Back To Home", href: "/" },
     secondaryCta: { label: "WhatsApp me", href: "https://wa.me/918603275833" },
   },
   intro: {
