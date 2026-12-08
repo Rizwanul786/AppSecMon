@@ -58,16 +58,16 @@ const SCANNER_ITEMS = [
 
 const PLATFORM_ITEMS = [
   {
-    id: "reports",
-    icon: "▥",
-    title: "Reports",
-    path: "/reports",
-  },
-  {
     id: "history",
     icon: "◷",
     title: "Scan History",
     path: "/history",
+  },
+  {
+    id: "Users List",
+    icon: "▥",
+    title: "Users List",
+    path: "/users",
   },
   {
     id: "settings",

@@ -13,6 +13,7 @@ import AIImageDetector from "./pages/AIImageDetector";
 import DosAssessment from "./pages/DosAssessment";
 import AboutUs from "./pages/AboutUs";
 import ScanReportDetails from "./pages/ScanReportDetails.jsx";
+import UsersList from "./pages/UsersList.jsx";
 
 
 function App() {
@@ -33,6 +34,10 @@ function App() {
           <Route path="/dos-assessment"element={<DosAssessment />} />
           <Route path="/history" element={<ScanHistory />}/>
           <Route path="/scan-history/:reportId" element={<ScanReportDetails />} />
+          <Route
+              path="/users"
+              element={<UsersList />}
+            />
           <Route path="/ai_img_detector" element={<AIImageDetector />}/>
         </Route>
 
