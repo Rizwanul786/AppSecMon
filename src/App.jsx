@@ -14,6 +14,7 @@ import DosAssessment from "./pages/DosAssessment";
 import AboutUs from "./pages/AboutUs";
 import ScanReportDetails from "./pages/ScanReportDetails.jsx";
 import UsersList from "./pages/UsersList.jsx";
+import ChatbotSecurity from "./pages/ChatbotSecurity.jsx";
 
 
 function App() {
@@ -38,6 +39,13 @@ function App() {
               path="/users"
               element={<UsersList />}
             />
+          <Route
+              path="/chatbot_security"
+              element={
+                  <ChatbotSecurity />
+              }
+            />
+
           <Route path="/ai_img_detector" element={<AIImageDetector />}/>
         </Route>
 

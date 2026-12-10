@@ -12,6 +12,13 @@ const SCANNER_ITEMS = [
     path: "/deep_sentry_scan",
   },
   {
+    id: "Chat-Boat",
+    icon: "⌁",
+    title: "Chat Boat",
+    subtitle: "Endpoints & paths",
+    path: "/chatbot_security",
+  },
+  {
     id: "auth",
     icon: "◎",
     title: "SQL-Map Tool",
@@ -38,13 +45,6 @@ const SCANNER_ITEMS = [
   //   title: "AI Image Generator",
   //   subtitle: "AI Image Generator",
   //   path: "/ai_img_detector",
-  // },
-  // {
-  //   id: "attack-surface",
-  //   icon: "⌁",
-  //   title: "Attack Surface",
-  //   subtitle: "Endpoints & paths",
-  //   path: "/scanner/attack-surface",
   // },
   // {
   //   id: "technology",
