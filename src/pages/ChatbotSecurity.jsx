@@ -1,4 +1,3 @@
-import bgImage from "../static/images/bg2.jpg";
 import React, { useState } from "react";
 import "./ChatbotSecurity.css";
 import ScannerSidebar from "../components/ScannerSidebar.jsx";
@@ -16,8 +15,10 @@ function ChatbotSecurity() {
   const [authorized, setAuthorized] = useState(false);
   const [scanStatus, setScanStatus] = useState("idle");
   const [sidebarOpen, setSidebarOpen] = useState(true);
-
-  const [findings] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [findings, setFindings] = useState([]);
+  const [summary, setSummary] = useState({});
 
   const toggleModule = (module) => {
     setModules((previous) => ({
@@ -28,52 +29,103 @@ function ChatbotSecurity() {
 
   const selectedModules = Object.values(modules).filter(Boolean).length;
 
-  const handleStartScan = (event) => {
+  const handleStartScan = async (event) => {
     event.preventDefault();
+    setError("");
 
-    if (!targetUrl.trim()) {
-      alert("Please enter the target website URL.");
-      return;
-    }
-
+    let parsedTargetUrl;
     try {
-      const parsedUrl = new URL(targetUrl);
-
-      if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-        alert("Please enter a valid HTTP or HTTPS URL.");
-        return;
+      parsedTargetUrl = new URL(targetUrl.trim());
+      if (!["http:", "https:"].includes(parsedTargetUrl.protocol)) {
+        throw new Error("Only HTTP and HTTPS target URLs are supported.");
       }
-    } catch {
-      alert("Please enter a valid website URL.");
+    } catch (err) {
+      setError(err.message || "Please enter a valid target website URL.");
       return;
     }
 
     if (!authorized) {
-      alert("Please confirm that you are authorized to test this target.");
+      setError("Please confirm that you are authorized to test this target.");
       return;
     }
 
-    if (selectedModules === 0) {
-      alert("Please select at least one testing module.");
+    const enabledModules = Object.keys(modules).filter(
+      (moduleName) => modules[moduleName]
+    );
+
+    if (enabledModules.length === 0) {
+      setError("Please select at least one testing module.");
       return;
     }
 
+    let normalizedApiUrl = null;
     if (apiUrl.trim()) {
       try {
-        const parsedApiUrl = new URL(apiUrl);
-
+        const parsedApiUrl = new URL(apiUrl.trim());
         if (!["http:", "https:"].includes(parsedApiUrl.protocol)) {
-          alert("Please enter a valid HTTP or HTTPS API URL.");
-          return;
+          throw new Error("Only HTTP and HTTPS API URLs are supported.");
         }
-      } catch {
-        alert("Please enter a valid API endpoint URL.");
+        normalizedApiUrl = parsedApiUrl.toString();
+      } catch (err) {
+        setError(err.message || "Please enter a valid chatbot API endpoint.");
         return;
       }
     }
 
-    // Backend API integration will be added in the next step.
-    setScanStatus("ready");
+    // const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "https://15.135.70.160";
+    const apiBaseUrl = "http://127.0.0.1:8000";
+    if (!apiBaseUrl) {
+      setError("VITE_API_BASE_URL is not configured in the frontend environment.");
+      return;
+    }
+
+    setLoading(true);
+    setScanStatus("running");
+    setFindings([]);
+    setSummary({});
+
+    try {
+      const response = await fetch(
+          `${apiBaseUrl.replace(/\/+$/, "")}/api/chatbot-security/scan`,
+          {
+              method: "POST",
+              credentials: "include",
+              headers: {
+                  "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                  target_url: parsedTargetUrl.toString(),
+                  api_url: normalizedApiUrl,
+                  modules: enabledModules,
+                  authorized: true,
+              }),
+          }
+      );
+
+      const responseData = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const detail = responseData.detail;
+        throw new Error(
+          typeof detail === "string"
+            ? detail
+            : `Assessment request failed (HTTP ${response.status}).`
+        );
+      }
+
+      if (!Array.isArray(responseData.findings)) {
+        throw new Error("The backend response does not contain a valid findings array.");
+      }
+
+      setFindings(responseData.findings);
+      setSummary(responseData.summary || {});
+      setScanStatus("completed");
+    } catch (err) {
+      setScanStatus("failed");
+      setError(err.message || "Unable to complete the chatbot security assessment.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const resetForm = () => {
@@ -82,13 +134,17 @@ function ChatbotSecurity() {
     setModules(initialModules);
     setAuthorized(false);
     setScanStatus("idle");
+    setLoading(false);
+    setError("");
+    setFindings([]);
+    setSummary({});
   };
 
   const severityCounts = {
-    critical: findings.filter((f) => f.severity?.toUpperCase() === "CRITICAL").length,
-    high: findings.filter((f) => f.severity?.toUpperCase() === "HIGH").length,
-    medium: findings.filter((f) => f.severity?.toUpperCase() === "MEDIUM").length,
-    low: findings.filter((f) => f.severity?.toUpperCase() === "LOW").length,
+    critical: findings.filter((f) => String(f.severity || "").toUpperCase() === "CRITICAL").length,
+    high: findings.filter((f) => String(f.severity || "").toUpperCase() === "HIGH").length,
+    medium: findings.filter((f) => String(f.severity || "").toUpperCase() === "MEDIUM").length,
+    low: findings.filter((f) => String(f.severity || "").toUpperCase() === "LOW").length,
   };
 
   return (
@@ -110,10 +166,10 @@ function ChatbotSecurity() {
             Security Tools <span>/</span> AI Security
           </div>
 
-          <h1>
+          <h2>
             <span className="chatbot-heading-icon">✳</span>
             Chatbot Security
-          </h1>
+          </h2>
 
           <p>
             Assess chatbot websites, backend APIs and LLM security risks
@@ -154,9 +210,13 @@ function ChatbotSecurity() {
               {scanStatus === "ready" ? "Ready" : "Idle"}
             </strong>
             <small>
-              {scanStatus === "ready"
-                ? "Waiting for API integration"
-                : "No active assessment"}
+              {scanStatus === "running"
+                ? "Assessment in progress"
+                : scanStatus === "completed"
+                  ? "Assessment finished"
+                  : scanStatus === "failed"
+                    ? "Assessment could not complete"
+                    : "No active assessment"}
             </small>
           </div>
         </div>
@@ -347,12 +407,19 @@ function ChatbotSecurity() {
             </label>
           </div>
 
-          {scanStatus === "ready" && (
-            <div className="chatbot-integration-notice">
-              <strong>Configuration validated.</strong>
+          {error && (
+            <div className="chatbot-integration-notice" role="alert">
+              <strong>Assessment error</strong>
+              <span>{error}</span>
+            </div>
+          )}
+
+          {loading && (
+            <div className="chatbot-integration-notice" role="status">
+              <strong>Assessment running</strong>
               <span>
-                The frontend is ready. Connect the backend scan API to start
-                the actual assessment.
+                The backend is performing the selected checks. Please keep this
+                page open until the assessment completes.
               </span>
             </div>
           )}
@@ -366,9 +433,13 @@ function ChatbotSecurity() {
               Reset
             </button>
 
-            <button type="submit" className="chatbot-start-button">
-              <span>▶</span>
-              Configure Security Scan
+            <button
+              type="submit"
+              className="chatbot-start-button"
+              disabled={loading}
+            >
+              <span>{loading ? "…" : "▶"}</span>
+              {loading ? "Assessment Running..." : "Start Assessment"}
             </button>
           </div>
         </section>
@@ -428,7 +499,9 @@ function ChatbotSecurity() {
                   <th>Vulnerability</th>
                   <th>Category</th>
                   <th>Severity</th>
+                  <th>Description</th>
                   <th>Affected URL</th>
+                  <th>Recommendation</th>
                 </tr>
               </thead>
               <tbody>
@@ -446,7 +519,9 @@ function ChatbotSecurity() {
                         {finding.severity}
                       </span>
                     </td>
-                    <td>{finding.url}</td>
+                    <td>{finding.description || finding.evidence || "—"}</td>
+                    <td>{finding.url || "—"}</td>
+                    <td>{finding.recommendation || "—"}</td>
                   </tr>
                 ))}
               </tbody>

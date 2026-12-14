@@ -12,9 +12,9 @@ const SCANNER_ITEMS = [
     path: "/deep_sentry_scan",
   },
   {
-    id: "Chat-Boat",
+    id: "AI Chat-Boat",
     icon: "⌁",
-    title: "Chat Boat",
+    title: "AI Chat Boat",
     subtitle: "Endpoints & paths",
     path: "/chatbot_security",
   },
