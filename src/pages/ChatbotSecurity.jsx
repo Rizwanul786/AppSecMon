@@ -72,8 +72,8 @@ function ChatbotSecurity() {
       }
     }
 
-    // const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "https://15.135.70.160";
-    const apiBaseUrl = "http://127.0.0.1:8000";
+    const apiBaseUrl = import.meta.env.VITE_API_BASE_URL || "https://15.135.70.160";
+    // const apiBaseUrl = "http://127.0.0.1:8000";
     if (!apiBaseUrl) {
       setError("VITE_API_BASE_URL is not configured in the frontend environment.");
       return;
