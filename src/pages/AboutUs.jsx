@@ -33,6 +33,7 @@ const CONTENT = {
     "MySQL",
     "React",
     "AI & LLM applications",
+    "RAG",
     "Application security",
   ],
   principles: [
