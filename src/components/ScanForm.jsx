@@ -59,7 +59,7 @@ export default function ScanForm({ onSubmit, disabled }) {
     color: 'var(--text)', fontFamily: 'var(--font-mono)', fontSize: 13,
     outline: 'none',
   }
-  const labelStyle = { fontSize: 11, color: 'var(--text-muted)', letterSpacing: '0.05em' }
+  const labelStyle = { fontSize: 11, color: '#F0F8FF', letterSpacing: '0.05em' }
 
   return (
     <form onSubmit={submit} style={{ width: '100%' }}>
@@ -99,7 +99,9 @@ export default function ScanForm({ onSubmit, disabled }) {
         </button>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginTop: 12, fontSize: 12.5, color: 'var(--text-muted)' }}>
+      <br/>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 18, marginTop: 12, fontSize: 13, color: '#24b911' }}>
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
           <input type="checkbox" checked={deepScan} onChange={e => setDeepScan(e.target.checked)} disabled={disabled} />
           Deep scan (active checks — only run against authorized targets)
@@ -112,6 +114,7 @@ export default function ScanForm({ onSubmit, disabled }) {
           {showAdvanced ? '− advanced' : '+ advanced'}
         </button>
       </div>
+      <br/>
       
 
       {showAdvanced && (
@@ -128,7 +131,7 @@ export default function ScanForm({ onSubmit, disabled }) {
             />
           </div>
 
-          <div>
+          {/* <div>
             <label style={labelStyle}>
               KNOWN PAGES (optional — one per line, path or full URL. Merged with auto-discovered links.)
             </label>
@@ -140,7 +143,7 @@ export default function ScanForm({ onSubmit, disabled }) {
               rows={4}
               style={{ ...inputStyle, resize: 'vertical', lineHeight: 1.6 }}
             />
-          </div>
+          </div> */}
 
           <div style={{ display: 'flex', gap: 20 }}>
             <div>
