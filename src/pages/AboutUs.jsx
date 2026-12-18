@@ -15,10 +15,10 @@ const CONTENT = {
     eyebrow: "THE STORY",
     title: "Built around a simple idea: solve real problems.",
     paragraphs: [
-      "I began my journey in software development because I enjoy turning complex problems into practical solutions. Over the years, I have worked across web applications, backend systems, APIs, and databases — learning that good technology is not just powerful, it should also be dependable and straightforward to use.",
-      "That experience shaped the idea behind Scanning Tools: make it easier for people and teams to capture, organize, and work with information. The goal is to reduce repetitive effort, simplify everyday workflows, and make useful technology accessible.",
-      "I approach every project with curiosity, care, and a focus on the people who will use it. I believe the best solutions come from understanding a real need, building thoughtfully, and improving continuously.",
-    ],
+      "I began my journey in software development because I enjoy turning complex problems into practical and meaningful solutions. With 5+ years of professional experience in software development, I have worked across web applications, backend systems, REST APIs, database management, and application security, continuously strengthening my technical expertise and problem-solving abilities.",
+        "Currently, I am working as a Senior Software Developer at Akiko Sherman Infotech Pvt. Ltd., serving as a development professional for the National Informatics Centre (NIC). My work involves developing and maintaining web-based applications, building backend solutions, integrating APIs, optimizing database operations, and delivering reliable technology solutions.",
+    "That experience shaped the idea behind **Scanning Tools**: making it easier for individuals and teams to identify security issues, organize information, and work more efficiently. The goal is to reduce repetitive effort, simplify everyday workflows, and make practical security technology more accessible."
+    ]
   },
   profile: {
     name: "Rizwanul Haque",
